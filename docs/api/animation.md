@@ -2,7 +2,7 @@
 
 ## spring() <Badge type="tip" text="STABLE"><a href="/vide/api/reactivity-core#Scopes">REACTIVE</a></Badge>
 
-Returns a new source with a value always moving torwards the input source value.
+Returns a new source with a value always moving towards the input source value.
 
 - **Type**
 

@@ -9,8 +9,8 @@ type Source<T> = () -> T
 
 local function show<T, Obj>(
     input: Source<T?>,
-    component: (Source<T>, Source<boolean>) -> (Obj, ...number),
-    fallback: ((Source<boolean>) -> (Obj, ...number))?
+    component: ((Source<T>, Source<boolean>) -> (Obj, ...number)) | (() -> (Obj, ...number)),
+    fallback: (((Source<boolean>) -> (Obj, ...number)) | (() -> (Obj, ...number)))?
 ): Source<nil | Obj | Array<Obj>>
     local filtered_input = source()
 
@@ -27,7 +27,7 @@ local function show<T, Obj>(
 
     return switch(input_is_truthy) {
         [true] = function(present)
-            return component(filtered_input, present)
+            return (component :: any)(filtered_input, present)
         end,
         [false] = fallback
     }

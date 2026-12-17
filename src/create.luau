@@ -97,6 +97,8 @@ export type Instances = {
     ViewportFrame: ViewportFrame,
     Camera: Camera,
     WorldModel: WorldModel,
+    Part: Part,
+    Attachment: Attachment,
 
     -- styling
     StyleSheet: StyleSheet,
@@ -106,6 +108,9 @@ export type Instances = {
     StyleQuery: StyleQuery,
     -- interaction
     ProximityPrompt: ProximityPrompt,
+    InputContext: InputContext,
+    InputAction: InputAction,
+    InputBinding: InputBinding,
 
     -- value objs
     BoolValue: BoolValue,

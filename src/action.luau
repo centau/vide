@@ -3,13 +3,16 @@ type Action = {
     callback: (Instance) -> ()
 }
 
+-- a callback can take a more specific class than Instance, e.g. TextBox
+type Callback = ((Instance) -> ()) | ((any) -> ())
+
 local ActionMT = table.freeze {}
 
 local function is_action(v: any)
     return getmetatable(v) == ActionMT
 end
 
-local function action(callback: (Instance) -> (), priority: number?): Action
+local function action(callback: Callback, priority: number?): Action
     local a = {
         priority = priority or 1,
         callback = callback

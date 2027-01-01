@@ -144,6 +144,7 @@ Shows a component for each value in a table.
         source: () -> Map<KI, VI>,
         constructor: (value: VI, index: () -> KI) -> (VO, number?)
     ): Array<VO>
+    ```
 
 - **Details**
 

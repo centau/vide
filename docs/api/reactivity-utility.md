@@ -27,7 +27,7 @@ Queues a callback to run when a scope is reran or destroyed.
                 print "cleaned"
             end)
         end)
-    end
+    end)
 
     -- nothing printed yet
     count(1) -- prints "cleaned"

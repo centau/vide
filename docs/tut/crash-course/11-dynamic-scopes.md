@@ -184,8 +184,8 @@ toggled(false) -- menu will disappear immediately
 ```lua
 local function Menu(props: { Visible: () -> boolean })
     local transparency = spring(function()
-        return if p.Visible then 0 else 1
-    end
+        return if props.Visible() then 0 else 1
+    end)
 
     return create "Frame" {
         BackgroundTransparency = transparency
@@ -196,7 +196,7 @@ local toggled = source(true)
 
 create "ScreenGui" {
     show(toggled, function(_, present)
-        return Menu { p.Visible = present }, 3 -- give a generous 3 seconds for the spring to complete before destroying
+        return Menu { Visible = present }, 3 -- give a generous 3 seconds for the spring to complete before destroying
     end)
 }
 
